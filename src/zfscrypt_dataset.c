@@ -146,7 +146,7 @@ int zfscrypt_dataset_properties_get_user(zfscrypt_dataset_t* self, const char** 
     nvlist_t* prop = NULL;
     int err = nvlist_lookup_nvlist(props, ZFSCRYPT_USER_PROPERTY, &prop);
     if (!err)
-        err = nvlist_lookup_string(prop, ZPROP_VALUE, (char**) user);
+        err = nvlist_lookup_string(prop, ZPROP_VALUE, (const char**) user);
     assert(err || user != NULL);
     return err;
 }
